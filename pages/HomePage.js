@@ -4,6 +4,7 @@ class HomePage{
         this.page=page;
         this.userEmail=page.locator('#user-email-display');
         this.browseEventButton=page.getByRole('link',{name: "Browse Events →"});
+        this.bookingButton=page.locator("a[href='/bookings'] button");
     }
 
     async verifyUserLoggedEmail(expectedEmail){
@@ -13,6 +14,10 @@ class HomePage{
 
     async clickOnBrowseEvent(){
         await this.browseEventButton.click();
+    }
+
+    async clickOnMybookings(){
+        await this.bookingButton.click();
     }
 }
 
