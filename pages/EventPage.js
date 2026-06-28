@@ -7,6 +7,12 @@ class EventPage{
         this.eventItems=page.locator('#event-card');
         //this.noOfSeatsAvailable=await targetEvent.locator('.items-center span');
         //this.bookNowButton=await targetEvent.locator('a[data-testid="book-now-btn"]');
+        this.dropDown=page.locator("select.w-full");
+        this.eventTag=page.locator("#event-card span.inline-flex");
+        this.eventAddress=page.locator("#event-card .text-gray-500").nth(2);
+        this.findEvent=page.locator("input.w-full");
+        this.eventTitle=page.locator("a[href='/events/2'] h3");
+        this.bookNowButton=page.locator("#book-now-btn");
     }
 
     async clickAddNewEvent(){
@@ -30,6 +36,31 @@ class EventPage{
         expect(afterBooking).toBe(setAvailable-1);
     }
 
+    async selectEventTypeAndVerify(eventType){
+        await this.dropDown.first().waitFor();
+        await this.dropDown.first().selectOption({value:eventType});
+        const eventTypeTag=await this.eventItems.allTextContents();
+        for(let tag of eventTypeTag){
+            expect(tag).toBe(eventType);
+        }
+    }
+
+    async selectCityAndValidate(cityName){
+        await this.dropDown.first().waitFor();
+        await this.dropDown.last().selectOption({value:cityName});
+        const eventCity=await this.eventAddress.allTextContents();
+        for(let address of eventCity){
+            expect(address).toContain(cityName);
+        }
+    }
+
+    async findAndClickEvent(eventName){
+        await this.dropDown.first().waitFor();
+        await this.findEvent.fill(eventName);
+        await this.eventTitle.first().waitFor();
+        expect(await this.eventTitle.textContent()).toContain(eventName);
+        await this.eventTitle.first().click();
+    }
 }
 
 module.exports={EventPage}

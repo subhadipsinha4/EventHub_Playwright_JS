@@ -17,6 +17,7 @@ class BookingHistoryPage{
         const bookingDetails=this.bookingDetailsSection;
         const expectedCard=await bookingDetails.filter({has: this.page.locator('.booking-ref',{hasText: bookingRef})});    
         await expect(expectedCard).toBeVisible();
+        await expectedCard.getByRole("button",{name:"View Details"}).click();
     }
 
     async gotoEventsPage(){
