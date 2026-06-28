@@ -2,7 +2,11 @@
   "name": "eventhub",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "smoke_newConfig":"npx playwright test tests/eventHub.spec.js --config=playwright.config1.js --project=chrome --grep=smoke",
+    "regression_newConfig":"npx playwright test tests/eventHub.spec.js --config=playwright.config1.js --project=chrome --grep=regression",
+    "all_browser_newConfig":"npx playwright test tests/eventHub.spec.js --config=playwright.config1.js  --grep=regression"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
