@@ -5,7 +5,10 @@ const { retries } = require("./playwright.config");
 
 const config=({
   testDir: './tests',
-  reporter: 'html',
+  reporter:[ 
+    ['html',{open:'never'}],
+    ['junit',{outputFile:'test-results/result.xml'}]
+  ],
   retries:1,
   workers:1,
   timeout: 30 * 1000,
