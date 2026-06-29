@@ -5,9 +5,11 @@ const { retries } = require("./playwright.config");
 
 const config=({
   testDir: './tests',
-  reporter:[ 
+  reporter:[
+    ['line'], 
     ['html',{open:'never'}],
-    ['junit',{outputFile:'test-results/result.xml'}]
+    ['junit',{outputFile:'test-results/result.xml'}],
+    ['allure-playwright']
   ],
   retries:1,
   workers:1,

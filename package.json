@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "smoke_newConfig":"npx playwright test tests/eventHub.spec.js --config=playwright.config1.js --project=chrome --grep=smoke",
-    "regression_newConfig":"npx playwright test tests/eventHub.spec.js --config=playwright.config1.js --project=chrome --grep=regression",
-    "all_browser_newConfig":"npx playwright test tests/eventHub.spec.js --config=playwright.config1.js  --grep=regression"
+  "smoke_newConfig": "npx playwright test tests/eventHub.spec.js --config=playwright.config1.js --project=chrome --grep=smoke && allure serve allure-results",
+  "regression_newConfig": "npx playwright test tests/eventHub.spec.js --config=playwright.config1.js --project=chrome --grep=regression && allure serve allure-results",
+  "all_browser_newConfig": "npx playwright test tests/eventHub.spec.js --config=playwright.config1.js --grep=regression && allure serve allure-results"
   },
   "keywords": [],
   "author": "",
@@ -13,6 +13,8 @@
   "description": "",
   "devDependencies": {
     "@playwright/test": "^1.60.0",
-    "@types/node": "^25.9.2"
+    "@types/node": "^25.9.2",
+    "allure-commandline": "^2.43.0",
+    "allure-playwright": "^3.10.2"
   }
 }
